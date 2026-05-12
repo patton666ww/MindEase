@@ -32,7 +32,9 @@ data class MoodEntry(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HistoryScreen() {
+fun HistoryScreen(
+    onEditClick: () -> Unit
+) {
     var searchQuery by remember { mutableStateOf("") }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var entryToDelete by remember { mutableStateOf<MoodEntry?>(null) }
@@ -136,7 +138,7 @@ fun HistoryScreen() {
                 items(filteredEntries, key = { it.id }) { entry ->
                     MoodEntryCard(
                         entry = entry,
-                        onEditClick = { /* Navigate to edit screen in A4 */ },
+                        onEditClick = onEditClick,
                         onDeleteClick = {
                             entryToDelete = entry
                             showDeleteDialog = true

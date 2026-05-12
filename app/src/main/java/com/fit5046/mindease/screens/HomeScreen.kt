@@ -25,14 +25,32 @@ import com.fit5046.mindease.ui.theme.CardBackground
 import com.fit5046.mindease.ui.theme.MintGreen
 import com.fit5046.mindease.ui.theme.PurpleLight
 import com.fit5046.mindease.ui.theme.PurplePrimary
+import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.runtime.LaunchedEffect
+import com.fit5046.mindease.data.remote.WeatherRepository
 
 @Composable
 fun HomeScreen(
     onCheckInClick: () -> Unit,
     onRelaxationClick: () -> Unit,
-    onProfileClick: () -> Unit
-) {
+    onProfileClick: () -> Unit,
+    onInsightsClick: () -> Unit,
+    onHistoryClick: () -> Unit
+)
+{
     val sensorData = remember { WellnessSensorSimulator.currentData }
+
+    var weatherText by remember { mutableStateOf("Loading weather...") }
+
+    LaunchedEffect(Unit) {
+        try {
+            val weather = WeatherRepository.fetchMelbourneWeather()
+            val temp = weather.current_weather.temperature
+            weatherText = "Melbourne • ${temp}°C"
+        } catch (e: Exception) {
+            weatherText = "Weather unavailable"
+        }
+    }
 
     Scaffold(
         floatingActionButton = {
@@ -53,8 +71,39 @@ fun HomeScreen(
                 .padding(innerPadding)
                 .padding(horizontal = 20.dp)
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFE3F2FD)),
+                elevation = CardDefaults.cardElevation(2.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Filled.WbSunny,
+                        contentDescription = null,
+                        tint = Color(0xFF1976D2),
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Column {
+                        Text(
+                            text = "Today's Weather",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = weatherText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
 
+            Spacer(modifier = Modifier.height(20.dp))
             // Header row
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -220,7 +269,7 @@ fun HomeScreen(
                     label = "Insights",
                     color = Color(0xFFE3F2FD),
                     iconColor = Color(0xFF1976D2),
-                    onClick = {}
+                    onClick = onInsightsClick
                 )
                 QuickActionCard(
                     modifier = Modifier.weight(1f),
@@ -228,7 +277,7 @@ fun HomeScreen(
                     label = "History",
                     color = Color(0xFFFFF3E0),
                     iconColor = Color(0xFFF57C00),
-                    onClick = {}
+                    onClick = onHistoryClick
                 )
             }
 

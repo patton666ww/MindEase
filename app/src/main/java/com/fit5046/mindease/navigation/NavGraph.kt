@@ -130,16 +130,60 @@ private fun MainScaffold(onLogout: () -> Unit) {
         ) {
             composable(Screen.Home.route) {
                 HomeScreen(
-                    onCheckInClick = { navController.navigate(Screen.CheckIn.route) },
-                    onRelaxationClick = { navController.navigate(Screen.Relaxation.route) },
-                    onProfileClick = { navController.navigate(Screen.Profile.route) }
+                    onCheckInClick = {
+                        navController.navigate(Screen.CheckIn.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onRelaxationClick = {
+                        navController.navigate(Screen.Relaxation.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onProfileClick = {
+                        navController.navigate(Screen.Profile.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onInsightsClick = {
+                        navController.navigate(Screen.Insights.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onHistoryClick = {
+                        navController.navigate(Screen.History.route) {
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
                 )
             }
             composable(Screen.CheckIn.route) {
                 MoodCheckInScreen(onSaveClick = { navController.popBackStack() })
             }
             composable(Screen.History.route) {
-                HistoryScreen()
+                HistoryScreen(
+                    onEditClick = { navController.navigate(Screen.CheckIn.route) }
+                )
             }
             composable(Screen.Insights.route) {
                 InsightsScreen()
